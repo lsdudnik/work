@@ -119,3 +119,16 @@ dialog[open],dialog[open]::backdrop{opacity:1}
 dialog[open]{transform:none}
 @starting-style{dialog[open],dialog[open]::backdrop{opacity:0}dialog[open]{transform:translateY(14px) scale(.98)}}
 }
+
+/* reviews page */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.reviews{columns:2 320px;column-gap:20px}
+.rv{break-inside:avoid;margin-bottom:20px;background:var(--sand);border-radius:var(--r);padding:28px}
+.rv h3{font-size:.8rem;color:var(--ink3);margin-bottom:1em}
+.rv p{margin-bottom:.8em}
+.rv details{background:none;padding:0;margin:0}
+.rv summary{font:700 .95rem "Zen Maru Gothic",sans-serif;justify-content:flex-start;gap:10px;margin-bottom:.5em}
+.rv summary::after{font-size:1.3rem;color:var(--ink)}
+.more{background:none;padding:0;margin:0}
+.more>summary{display:inline-flex;margin-bottom:24px}
+.more>summary::after{content:none}
