@@ -1,95 +1,373 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Занятия и стоимость – Леся Дудник</title>
-<meta name="description" content="Индивидуальные и групповые занятия по информатике, математике и Python для 5–11 классов и взрослых. Онлайн. Цены и условия.">
-<link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add("js")</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Занятия и стоимость – Леся Дудник</title>
+  <meta name="description"
+    content="Индивидуальные и групповые занятия по информатике, математике и Python для 5–11 классов и взрослых. Онлайн. Цены и условия.">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
+
 <body>
-<a class="skip" href="#main">К содержимому</a>
-<header class="site"><div class="wrap bar">
-<a class="logo" href="index.html">Леся Дудник</a>
-<nav aria-label="Основная"><a href="index.html#about">Обо мне</a><a href="index.html#exp">Опыт</a><a href="index.html#projects">Проекты</a><a href="zanyatiya.html" aria-current="page">Занятия</a></nav>
-</div></header>
-<main id="main">
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="site">
+    <div class="wrap bar">
+      <a class="logo" href="index.html">Леся Дудник</a>
+      <nav aria-label="Основная"><a href="index.html#about">Обо мне</a><a href="index.html#exp">Опыт</a><a
+          href="index.html#projects">Проекты</a><a href="zanyatiya.html" aria-current="page">Занятия</a></nav>
+      <button class="btn sm ghost" data-open="signup">Записаться</button>
+    </div>
+  </header>
+  <main id="main">
 
-<div class="hero"><div class="wrap" style="grid-template-columns:1fr">
-<div>
-<h1><span class="ln"><i>Занятия и стоимость</i></span></h1>
-<p>Я преподаю информатику, математику и программирование. Занимаюсь с учениками с 5 класса, готовлю к ОГЭ и ЕГЭ, обучаю Python, сопровождаю проекты. Работаю и со взрослыми: готовлю учителей к сдаче МЦКО.</p>
-<div class="row"><button class="btn" data-open="signup">Записаться</button></div>
-</div>
-</div></div>
+    <div class="hero to-dark">
+      <div class="wrap" style="grid-template-columns:1fr">
+        <div>
+          <h1><span class="ln"><i>Занятия и стоимость</i></span></h1>
+          <p>Индивидуальные и групповые занятия по информатике, математике и программированию для учеников с 5 класса.
+            Подготовка к ОГЭ и ЕГЭ, обучение Python, сопровождение проектов. Работа со взрослыми, в том числе подготовка
+            педагогов к МЦКО.</p>
+          <div class="row"><button class="btn" data-open="signup">Записаться</button></div>
+        </div>
+      </div>
+    </div>
 
-<section><div class="wrap">
-<h2>С кем я работаю</h2>
-<div class="rows">
-<div><h3>5–9 классы</h3><p>Основы информатики и математики, первые шаги в программировании, подготовка к ОГЭ и поступлению в профильные классы.</p></div>
-<div><h3>10–11 классы и абитуриенты</h3><p>Подготовка к ЕГЭ по информатике и математике, программирование на Python, проектная работа.</p></div>
-<div><h3>Взрослые и педагоги</h3><p>Подготовка учителей к МЦКО, обучение программированию с нуля.</p></div>
-</div>
-</div></section>
+    <section class="dark">
+      <div class="wrap">
+        <h2>С кем я работаю</h2>
+        <div class="tabs" role="tablist" aria-label="С кем я работаю">
+          <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">5–9 классы</button>
+          <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">10–11 классы и
+            абитуриенты</button>
+          <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Взрослые и
+            педагоги</button>
+        </div>
+        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+          <p>Основы информатики и математики, первые шаги в программировании, подготовка к ОГЭ и к поступлению в
+            профильные классы.</p>
+          <div class="dirs">
+            <div>
+              <h3>Подготовка к ГИА (ОГЭ)</h3>
+              <ul>
+                <li>Разбор ключевых тем и восполнение пробелов</li>
+                <li>Практические задачи и знакомство с форматом экзамена</li>
+                <li>Тренировочные варианты и разбор типичных ошибок</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Поступление в профиль</h3>
+              <ul>
+                <li>Освоение тем под требования выбранного профиля</li>
+                <li>Подготовка к вступительным работам и тестированию</li>
+                <li>Подготовка к собеседованию при необходимости</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Основы Python</h3>
+              <ul>
+                <li>Базовые понятия: переменные, условия, циклы, функции</li>
+                <li>Практические задания для закрепления теории</li>
+                <li>Навыки решения задач и работы с кодом</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Проектная работа</h3>
+              <ul>
+                <li>Выбор темы, постановка цели и план проекта</li>
+                <li>Подбор и применение цифровых инструментов</li>
+                <li>Контроль промежуточных этапов и подготовка к защите</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+          <p>Подготовка к ЕГЭ по информатике и базовой математике, программирование на Python, проектная работа и
+            уверенность перед экзаменами.</p>
+          <div class="dirs">
+            <div>
+              <h3>Подготовка к ЕГЭ</h3>
+              <ul>
+                <li>Разбор ключевых тем и восполнение пробелов</li>
+                <li>Практические задачи и знакомство с форматом экзамена</li>
+                <li>Тренировочные варианты и работа со временем на экзамене</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Программирование на Python</h3>
+              <ul>
+                <li>Стартовые понятия и углублённые темы под запросы ученика</li>
+                <li>Практика на задачах разной сложности и написание кода</li>
+                <li>Формирование устойчивых навыков работы с кодом</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Проектная работа</h3>
+              <ul>
+                <li>Выбор темы, постановка цели и план проекта</li>
+                <li>Подбор и применение цифровых инструментов</li>
+                <li>Контроль промежуточных этапов и подготовка к защите</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Уверенность на экзамене</h3>
+              <ul>
+                <li>Техники управления стрессом</li>
+                <li>Повышение концентрации и управление временем</li>
+                <li>Развитие мотивации и спокойного отношения к учёбе</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
+          <p>Подготовка педагогов к МЦКО и обучение программированию: для работы в школе и для себя.</p>
+          <div class="dirs">
+            <div>
+              <h3>Подготовка к МЦКО</h3>
+              <ul>
+                <li>Разбор требований, критериев и ключевых разделов</li>
+                <li>Отработка заданий экзаменационного формата и диагностики</li>
+                <li>Анализ результатов и корректировка подготовки</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Python для преподавания</h3>
+              <ul>
+                <li>Объём языка, достаточный для школьного курса и объяснения тем</li>
+                <li>Разбор типовых учебных задач и частых ошибок учеников</li>
+                <li>Опора на логику преподавания и понятную структуру материала</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Python для себя</h3>
+              <ul>
+                <li>Освоение базовых конструкций: переменные, условия, циклы, функции</li>
+                <li>Практические задания и написание кода без привязки к школьной программе</li>
+                <li>Формирование навыка самостоятельного решения задач и работы с кодом</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="alt"><div class="wrap">
-<h2>Стоимость</h2>
-<div class="grid prices">
-<div class="card hl"><h3>Пробное занятие</h3><p class="price">2000 ₽</p><p>60 минут. Мы беседуем: я спрашиваю о целях, о предмете и о том, что уже получается. Вместе решаем несколько задач, а вы задаёте любые вопросы. После встречи вы сами решаете, подходит ли вам такой формат, комфортно ли заниматься и понятны ли мои объяснения. Психологический комфорт заметно влияет на качество обучения, поэтому пробное занятие я считаю обязательным первым шагом.</p></div>
-<div class="card"><h3>Индивидуальные занятия</h3><p class="price">4000 ₽ <span class="small">/ 60 минут</span></p><p class="price">5000 ₽ <span class="small">/ 90 минут</span></p><p>План строится по уровню и темпу ученика. Я слежу за прогрессом и при необходимости меняю план.</p></div>
-<div class="card"><h3>Групповые занятия</h3><p class="small">Занятие длится 90 минут, цена указана за одного ученика.</p>
-<p class="price">2500 ₽ <span class="small">/ мини-группа, 2–3 человека</span></p><p>Внимание педагога делится между двумя-тремя учениками, задачи мы решаем вместе.</p>
-<p class="price">1500 ₽ <span class="small">/ группа, 4–10 человек</span></p><p>Все участвуют в обсуждении, обмениваются решениями и вопросами.</p></div>
-</div>
-<p style="margin-top:20px">Цены одинаковы для школьников, студентов и взрослых.</p>
-</div></section>
+    <section>
+      <div class="wrap">
+        <h2>Стоимость</h2>
+        <div class="pricing">
+          <div class="card hl">
+            <h3>Пробное занятие</h3>
+            <p class="sub">Диагностика и знакомство</p>
+            <div class="pr-box">
+              <div class="pr"><span>60 минут</span><b>2000 ₽</b></div>
+            </div>
+            <p class="note">Определение целей и текущего уровня, решение диагностических задач. По итогам формируется
+              понимание формата работы и принимается решение о продолжении занятий.</p>
+          </div>
+          <div class="card tint-a">
+            <h3>Индивидуальные занятия</h3>
+            <p class="sub">Формат «преподаватель – ученик»</p>
+            <div class="pr-box">
+              <div class="pr"><span>60 минут</span><b>4000 ₽</b></div>
+              <div class="pr"><span>90 минут</span><b>5000 ₽</b></div>
+            </div>
+            <p class="note">Программа составляется с учётом уровня, целей и темпа ученика и корректируется по
+              результатам занятий.</p>
+          </div>
+          <div class="card tint-b">
+            <h3>Групповые занятия</h3>
+            <p class="sub">Занятие 90 минут, цена за участника</p>
+            <div class="pr-box">
+              <div class="pr"><span>Мини-группа, 2–3 человека</span><b>2500 ₽</b></div>
+              <div class="pr"><span>Группа, 4–10 человек</span><b>1500 ₽</b></div>
+            </div>
+            <p class="note">Совместное решение задач, обсуждение способов решения и вопросов внутри группы.</p>
+          </div>
+        </div>
+        <p style="margin-top:20px">Цены одинаковы для школьников, студентов и взрослых.</p>
+      </div>
+    </section>
 
-<section><div class="wrap">
-<h2>Как проходят занятия</h2>
-<p>Занятия идут онлайн в Яндекс Телемосте. Задачи мы решаем на российской онлайн-доске «Холст». У каждого ученика своя доска: на ней хранятся материалы к урокам, домашние задания и решённые задачи, к ним можно вернуться в любой момент, например перед экзаменом.</p>
-</div></section>
+    <section class="alt">
+      <div class="wrap">
+        <h2>Как проходят занятия</h2>
+        <div class="tiles">
+          <div class="card tint-a">
+            <h3>Пробное занятие</h3>
+            <ul>
+              <li>Первое занятие – пробное: можно спокойно познакомиться и понять, как будет строиться работа.</li>
+              <li>Проверяем сильные темы, находим пробелы и уточняем цель: экзамен, успеваемость или проект.</li>
+              <li>После занятия формируем понятный план подготовки.</li>
+            </ul>
+          </div>
+          <div class="card tint-b">
+            <h3>Формат и график</h3>
+            <ul>
+              <li>Занятия проходят онлайн в Яндекс Телемосте.</li>
+              <li>Подбираем индивидуальный формат или небольшую группу.</li>
+              <li>Расписание согласуем заранее с учётом загруженности.</li>
+            </ul>
+          </div>
+          <div class="card tint-b">
+            <h3>Доска и материалы</h3>
+            <ul>
+              <li>У каждого ученика своя доска «Холст».</li>
+              <li>Конспекты, домашние задания и разборы задач хранятся в одном месте и всегда под рукой.</li>
+              <li>Доступ к доске сохраняется между занятиями: можно освежить темы в любое время, в том числе перед
+                экзаменом.</li>
+            </ul>
+          </div>
+          <div class="card tint-a">
+            <h3>Договор и запись</h3>
+            <ul>
+              <li>Работаю официально как самозанятая: на каждую оплату формируется чек.</li>
+              <li>Основные условия, оплата, переносы и отмены фиксируются в договоре до начала занятий.</li>
+              <li>Запись, расписание и переносы удобно вести через бота «Кубик».</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="alt"><div class="wrap">
-<h2>Результаты выпускников разных лет</h2>
-<div class="scores"><span class="score" role="img" aria-label="98 баллов" data-count="98">98</span><span class="score" role="img" aria-label="85 баллов" data-count="85">85</span><span class="score" role="img" aria-label="80 баллов" data-count="80">80</span><span class="score" role="img" aria-label="78 баллов" data-count="78">78</span><span class="score" role="img" aria-label="75 баллов" data-count="75">75</span></div>
-<p>баллов на ЕГЭ по информатике. Я беру небольшое число выпускников в год: так я веду каждого лично и вижу, где ему нужна помощь.</p>
-</div></section>
+    <section>
+      <div class="wrap">
+        <h2>Результаты выпускников разных лет</h2>
+        <p class="small">Баллы на ЕГЭ по информатике</p>
+        <div class="scores"><span class="score" role="img" aria-label="98 баллов" data-count="98">98</span><span
+            class="score" role="img" aria-label="98 баллов" data-count="98">98</span><span class="score" role="img"
+            aria-label="96 баллов" data-count="96">96</span><span class="score" role="img" aria-label="92 баллов"
+            data-count="92">92</span><span class="score" role="img" aria-label="95 баллов" data-count="95">95</span>
+        </div>
+        <p>Количество выпускников в год ограничено, чтобы сохранять качество занятий. Каждый урок готовится заранее, с
+          учётом уровня и целей ученика.</p>
+      </div>
+    </section>
 
-<section><div class="wrap">
-<h2>Отзывы</h2>
-<div class="grid">
-<blockquote><p>«Структурированная подготовка, ориентированная на результат. Много дополнительных материалов с учётом способностей ребёнка».</p><cite>Мама выпускника, ЕГЭ по информатике</cite></blockquote>
-<blockquote><p>«После каждого занятия я уходил с мотивацией двигаться дальше и изучать новое».</p><cite>Ученик, ЕГЭ по информатике</cite></blockquote>
-<blockquote><p>«За пару дней до экзамена Леся Сергеевна поддержала меня и настроила. Сам экзамен прошёл спокойно».</p><cite>Ученица, ЕГЭ по информатике</cite></blockquote>
-</div>
-<p style="margin-top:20px"><a class="btn ghost" href="otzyvy.html">Все отзывы</a></p>
-</div></section>
+    <section class="peach">
+      <div class="wrap">
+        <h2>Отзывы</h2>
+        <p class="small">В отзывах намеренно скрыты имена и другие персональные данные.</p>
+        <div class="grid">
+          <blockquote>
+            <p>«Структурированная подготовка, ориентированная на результат. Много дополнительных материалов с учётом
+              способностей ребёнка».</p><cite>Мама выпускника, ЕГЭ по информатике</cite>
+          </blockquote>
+          <blockquote>
+            <p>«После каждого занятия я уходил с мотивацией двигаться дальше и изучать новое».</p><cite>Ученик, ЕГЭ по
+              информатике</cite>
+          </blockquote>
+          <blockquote>
+            <p>«За пару дней до экзамена Леся Сергеевна поддержала меня и настроила. Сам экзамен прошёл спокойно».</p>
+            <cite>Ученица, ЕГЭ по информатике</cite>
+          </blockquote>
+        </div>
+        <p style="margin-top:20px"><a class="btn ghost" href="otzyvy.html">Все отзывы</a></p>
+      </div>
+    </section>
 
-<section class="alt"><div class="wrap">
-<h2>Условия</h2>
-<p>Я работаю как самозанятая. Оплата, переносы и отмены закреплены в договоре, который мы заключаем перед началом занятий.</p>
-</div></section>
 
-<section class="dark"><div class="wrap">
-<h2>Записаться</h2>
-<p>Запишитесь через бота или напишите мне, и мы договоримся о пробном занятии.</p>
-<button class="btn" data-open="signup">Записаться</button>
-</div></section>
+    <section class="dark">
+      <div class="wrap">
+        <h2>Записаться на пробное занятие</h2>
+        <p>Записаться можно через бота «Кубик» или написать в Telegram или MAX</p>
+        <button class="btn" data-open="signup">Записаться</button>
+      </div>
+    </section>
 
-</main>
-<footer><div class="wrap">[ФИО полностью], самозанятая, ИНН [●] · <a href="#">Политика обработки персональных данных</a></div></footer>
+  </main>
+  <footer>
+    <div class="wrap"><a href="https://tolk.ldudnik.ru/cookie-consent.html">Согласие на использование cookie</a> · <a
+        href="https://tolk.ldudnik.ru/privacy.html">Политика обработки персональных данных</a> · <button class="linkbtn"
+        type="button" data-cookie>Настроить cookie</button></div>
+  </footer>
 
-<dialog id="dlg" aria-labelledby="dlg-t"><div class="dlg-in">
-<h2 id="dlg-t">Записаться</h2>
-<div class="links">
-<a class="only-signup" href="#">Бот для записи</a>
-<a href="#">Telegram</a>
-<a href="#">MAX</a>
-<a href="mailto:">Почта</a>
-</div>
-<button class="btn ghost" data-close>Закрыть</button>
-</div></dialog>
-<script src="app.js"></script>
+  <dialog id="dlg" aria-labelledby="dlg-t">
+    <div class="dlg-in">
+      <h2 id="dlg-t">Записаться</h2>
+      <div class="links">
+        <a class="only-signup" href="https://t.me/ldudnik_bot">Бот «Кубик»</a>
+        <a href="https://t.me/ms_dudnik">Telegram</a>
+        <a href="https://max.ru/u/f9LHodD0cOJl3b_jZPPLDq1m9B2p6iRmWnSLvUKP-rZb7L1OLrXE1nGTCxY">MAX</a>
+        <a href="mailto:dudnik.lesya@yandex.ru">Почта</a>
+      </div>
+      <button class="btn ghost" data-close>Закрыть</button>
+    </div>
+  </dialog>
+  <script>
+    const dlg = document.getElementById('dlg');
+    if (dlg) {
+      document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+        dlg.dataset.mode = b.dataset.open;
+        dlg.querySelector('h2').textContent = b.dataset.open === 'signup' ? 'Записаться' : 'Написать мне';
+        dlg.showModal();
+      }));
+      dlg.addEventListener('click', e => {
+        if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
+      });
+    }
+
+    const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+    // timeline: line draws with scroll, dots fill as they are reached
+    const tl = document.querySelector('.tl');
+    if (tl) {
+      const items = [...tl.children];
+      if (calm) items.forEach(i => i.classList.add('on'));
+      else {
+        const io = new IntersectionObserver(es => es.forEach(e =>
+          e.target.classList.toggle('on', e.isIntersecting || e.boundingClientRect.top < 0)
+        ), { rootMargin: '0px 0px -35% 0px' });
+        items.forEach(i => io.observe(i));
+        const upd = () => {
+          const r = tl.getBoundingClientRect();
+          tl.style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight * .65 - r.top) / r.height)));
+        };
+        addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+        upd();
+      }
+    }
+
+    // exam scores count up once, when they come into view
+    document.querySelectorAll('[data-count]').forEach((el, i) => {
+      if (calm) return;
+      const end = +el.dataset.count;
+      el.textContent = '0';
+      new IntersectionObserver(([e], o) => {
+        if (!e.isIntersecting) return;
+        o.disconnect();
+        const t0 = performance.now() + i * 120;
+        const tick = t => {
+          const k = Math.min(1, Math.max(0, (t - t0) / 1100));
+          el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, { threshold: .6 }).observe(el);
+    });
+
+    // pill tabs
+    document.querySelectorAll('.tabs').forEach(g => {
+      const tabs = [...g.querySelectorAll('[role=tab]')];
+      const pick = t => tabs.forEach(x => {
+        const on = x === t;
+        x.setAttribute('aria-selected', on);
+        x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => pick(t));
+        t.addEventListener('keydown', e => {
+          const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+          if (!k) return;
+          const n = tabs[(i + k + tabs.length) % tabs.length];
+          n.focus(); pick(n);
+        });
+      });
+      pick(tabs[0]);
+    });
+  </script>
 </body>
+
 </html>
