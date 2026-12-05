@@ -1,12 +1,12 @@
-@font-face{font-family:Unbounded;src:url(fonts/unbounded-cyrillic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:Unbounded;src:url(fonts/unbounded-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Unbounded;src:url(fonts/unbounded-latin-ext-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Zen Maru Gothic";src:url(fonts/zen-maru-gothic-cyrillic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Zen Maru Gothic";src:url(fonts/zen-maru-gothic-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Zen Maru Gothic";src:url(fonts/zen-maru-gothic-latin-ext-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Zen Maru Gothic";src:url(fonts/zen-maru-gothic-cyrillic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Zen Maru Gothic";src:url(fonts/zen-maru-gothic-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Zen Maru Gothic";src:url(fonts/zen-maru-gothic-latin-ext-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Unbounded;src:url(../fonts/unbounded-cyrillic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Unbounded;src:url(../fonts/unbounded-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Unbounded;src:url(../fonts/unbounded-latin-ext-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Zen Maru Gothic";src:url(../fonts/zen-maru-gothic-cyrillic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Zen Maru Gothic";src:url(../fonts/zen-maru-gothic-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Zen Maru Gothic";src:url(../fonts/zen-maru-gothic-latin-ext-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Zen Maru Gothic";src:url(../fonts/zen-maru-gothic-cyrillic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Zen Maru Gothic";src:url(../fonts/zen-maru-gothic-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Zen Maru Gothic";src:url(../fonts/zen-maru-gothic-latin-ext-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{--ink:#303236;--ink2:#52555A;--ink3:#4D4F54;--mute:#6F7378;--sand:#D8D6C9;--paper:#F5F5F5;--o1:#E85416;--o2:#F06B33;--o3:#F68352;--r:22px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -28,7 +28,7 @@ nav a:hover{color:var(--o3)}
 .hero{background:var(--ink);color:var(--paper);padding:48px 0 88px}
 .hero .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:center}
 .role{font:700 1.15rem/1.4 "Zen Maru Gothic",sans-serif;color:var(--o3);margin-bottom:1.2em}
-.photo{aspect-ratio:4/5;border-radius:var(--r);background:var(--ink2);color:var(--sand);display:grid;place-items:center;font:700 3.5rem Unbounded,sans-serif;box-shadow:16px 16px 0 var(--o1)}
+.photo{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:var(--r);background:var(--ink2);box-shadow:16px 16px 0 var(--o1)}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 section{padding:72px 0}
 .alt{background:var(--sand)}
@@ -109,11 +109,11 @@ details[open] summary::after{transform:rotate(45deg)}
 @view-transition{navigation:auto}
 .site{view-transition-name:site}
 /* hero choreography, one clock: name 0/90ms, role 380, lead 480, buttons 580, photo 200 */
-.ln i{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0ms)}
-.hero .role{animation:up .7s cubic-bezier(.2,.7,.2,1) 380ms backwards}
-.hero .wrap>div:first-child>p:not(.role){animation:up .7s cubic-bezier(.2,.7,.2,1) 480ms backwards}
-.hero .row{animation:up .7s cubic-bezier(.2,.7,.2,1) 580ms backwards}
-.photo{animation:pop 1s cubic-bezier(.2,.7,.2,1) 200ms backwards}
+.ln i{animation:rise .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0ms)}
+.hero .role{animation:up .55s cubic-bezier(.2,.7,.2,1) 170ms backwards}
+.hero .wrap>div:first-child>p:not(.role){animation:up .55s cubic-bezier(.2,.7,.2,1) 230ms backwards}
+.hero .row{animation:up .55s cubic-bezier(.2,.7,.2,1) 290ms backwards}
+.photo{animation:pop .7s cubic-bezier(.2,.7,.2,1) 80ms backwards}
 @keyframes rise{from{transform:translateY(105%)}}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
 @keyframes pop{from{opacity:0;transform:translateY(28px);box-shadow:0 0 0 var(--o1)}}
@@ -220,8 +220,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 12px}
 .hero.to-dark::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 44' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23303236'/%3E%3Cstop offset='.25' stop-color='%233B3839'/%3E%3Cstop offset='.5' stop-color='%2357423C'/%3E%3Cstop offset='.85' stop-color='%237B5141'/%3E%3Cstop offset='1' stop-color='%236B4C3F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 44V22C240 0 480 0 720 22s480 22 720 0V44z' fill='url(%23g)'/%3E%3C/svg%3E")}
 .phead{display:flex;align-items:center;gap:14px;margin-bottom:1em}
 .phead h3{margin:0}
+.phead>div{min-height:4.6rem}
 .phead .small{margin:.2em 0 0}
-.ico{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ink2)}
+.ico{flex:none;width:52px;height:52px;align-self:center;border-radius:50%;object-fit:contain;background:var(--ink2)}
+.phead .ico[src$="kubik_icon.png"]{width:60px;height:60px}
 .panel{max-width:none}
 .dirs{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:24px}
 .dirs>div{border-top:2px solid var(--ink);padding-top:14px}
@@ -266,7 +268,7 @@ nav a{padding:11px 0}
 summary,.rv summary{min-height:44px;display:flex;align-items:center}
 }
 summary{min-height:44px}
-.cgrid .alink{min-height:46px}
+.cgrid .alink{min-height:46px;font-family:Unbounded,sans-serif;font-size:.82rem;line-height:1.5}
 
 /* review titles stay Unbounded inside the expanded block; buttons use Unbounded */
 .rv h3{font-family:Unbounded,"Zen Maru Gothic",sans-serif;margin-top:0}
