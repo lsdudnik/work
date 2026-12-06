@@ -275,3 +275,5 @@ summary{min-height:44px}
 .btn,.tab,.links a{font-family:Unbounded,"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.85rem}
 .btn.sm{font-size:.75rem;padding:8px 20px}
 .btn{padding-left:26px;padding-right:26px}
+/* Keep the hero photo at its declared aspect ratio. */
+.photo{height:auto}
