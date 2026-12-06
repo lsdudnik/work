@@ -1,6 +1,6 @@
 (function () {
   var CONSENT_KEY = 'tolk_cookie_consent_v1';
-  var COUNTER_ID = 114836613;
+  var COUNTER_ID = 114913424;
   var loaded = false;
 
   function hasConsent() {
@@ -42,6 +42,7 @@
       ssr: true,
       webvisor: false,
       clickmap: true,
+      ecommerce: 'dataLayer',
       referrer: document.referrer,
       url: location.href,
       accurateTrackBounce: true,
