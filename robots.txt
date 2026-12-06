@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /assets/source/
 
 Sitemap: https://ldudnik.ru/sitemap.xml
