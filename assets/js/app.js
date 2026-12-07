@@ -40,24 +40,6 @@ if (tl) {
   }
 }
 
-// exam scores count up once, when they come into view
-document.querySelectorAll('[data-count]').forEach((el, i) => {
-  if (calm) return;
-  const end = +el.dataset.count;
-  el.textContent = '0';
-  new IntersectionObserver(([e], o) => {
-    if (!e.isIntersecting) return;
-    o.disconnect();
-    const t0 = performance.now() + i * 120;
-    const tick = t => {
-      const k = Math.min(1, Math.max(0, (t - t0) / 1100));
-      el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }, { threshold: .6 }).observe(el);
-});
-
 document.querySelectorAll('.tabs').forEach(group => {
   const tabs = [...group.querySelectorAll('[role=tab]')];
   const pick = selected => tabs.forEach(tab => {

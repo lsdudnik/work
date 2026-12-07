@@ -55,20 +55,25 @@
     var style = document.createElement('style');
     style.id = 'tolk-cookie-styles';
     style.textContent = [
-      '#tolk-cookie-banner{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:2147483000;width:min(1080px,calc(100% - 32px));transform:translateX(-50%);box-sizing:border-box;color:#303236}',
+      '#tolk-cookie-banner{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));z-index:2147483000;width:min(67.5rem,calc(100% - 2rem));transform:translateX(-50%);box-sizing:border-box;color:#303236}',
       '#tolk-cookie-banner *{box-sizing:border-box}',
-      '#tolk-cookie-banner .tolk-cookie-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px;background:#fff;border:1px solid rgba(48,50,54,.18);border-radius:10px;box-shadow:0 12px 36px rgba(48,50,54,.2);font:14px/1.5 \'Zen Maru Gothic\',-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Arial,sans-serif}',
+      '#tolk-cookie-banner .tolk-cookie-card{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;padding:1rem 1.125rem;background:#fff;border:0.0625rem solid rgba(48,50,54,.18);border-radius:0.625rem;box-shadow:0 0.75rem 2.25rem rgba(48,50,54,.2);font:0.875rem/1.5 \'Zen Maru Gothic\',-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Arial,sans-serif}',
       '#tolk-cookie-banner .tolk-cookie-text{flex:1 1 auto;min-width:0;margin:0}',
-      '#tolk-cookie-banner .tolk-cookie-text a{color:#A14214;font-weight:600;text-decoration:underline;text-underline-offset:2px}',
-      '#tolk-cookie-banner .tolk-cookie-text a:hover{color:#E85416}',
-      '#tolk-cookie-banner .tolk-cookie-actions{display:flex;flex:0 0 auto;gap:8px}',
-      '#tolk-cookie-banner .tolk-cookie-btn{min-height:40px;padding:9px 16px;border:1px solid #303236;border-radius:6px;background:#fff;color:#303236;font:700 14px/1.2 \'Zen Maru Gothic\',-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Arial,sans-serif;cursor:pointer}',
-      '#tolk-cookie-banner .tolk-cookie-accept{border-color:#A14214;background:#A14214;color:#fff}',
-      '#tolk-cookie-banner .tolk-cookie-accept:hover{background:#8A3510;border-color:#8A3510}',
+      '#tolk-cookie-banner .tolk-cookie-text a{color:#303236;font-weight:600;text-decoration:underline;text-underline-offset:0.125rem}',
+      '#tolk-cookie-banner .tolk-cookie-text a:hover{color:#303236}',
+      '#tolk-cookie-banner .tolk-cookie-actions{display:flex;flex:0 0 auto;gap:0.5rem}',
+      '#tolk-cookie-banner .tolk-cookie-btn{min-height:2.5rem;padding:0.5625rem 1rem;border:0.0625rem solid #303236;border-radius:0.375rem;background:#fff;color:#303236;font:700 0.875rem/1.2 \'Zen Maru Gothic\',-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Arial,sans-serif;cursor:pointer}',
+      '#tolk-cookie-banner .tolk-cookie-btn{transition:transform .1s ease-out,color .18s ease-out,background-color .18s ease-out}',
+      '#tolk-cookie-banner .tolk-cookie-btn:active{transform:scale(.97)}',
+      '#tolk-cookie-banner .tolk-cookie-text a{transition:opacity .1s ease-out}',
+      '#tolk-cookie-banner .tolk-cookie-text a:active{opacity:.78}',
+      '#tolk-cookie-banner .tolk-cookie-accept{border-color:#303236;background:#303236;color:#fff}',
+      '#tolk-cookie-banner .tolk-cookie-accept:hover{background:#52555A;border-color:#52555A}',
       '#tolk-cookie-banner .tolk-cookie-decline:hover{background:#F5F5F5}',
-      '#tolk-cookie-banner .tolk-cookie-btn:focus-visible{outline:3px solid #F68352;outline-offset:2px}',
-      '@media(max-width:680px){#tolk-cookie-banner .tolk-cookie-card{flex-direction:column;align-items:stretch;gap:12px;padding:14px}#tolk-cookie-banner .tolk-cookie-actions{justify-content:flex-end}}',
-      '@media(max-width:420px){#tolk-cookie-banner .tolk-cookie-actions{flex-direction:column-reverse}#tolk-cookie-banner .tolk-cookie-btn{width:100%}}'
+      '#tolk-cookie-banner .tolk-cookie-btn:focus-visible{outline:0.1875rem solid #E85416;outline-offset:0.125rem}',
+      '@media(max-width:42.5rem){#tolk-cookie-banner .tolk-cookie-card{flex-direction:column;align-items:stretch;gap:0.75rem;padding:0.875rem}#tolk-cookie-banner .tolk-cookie-actions{justify-content:flex-end}}',
+      '@media(max-width:26.25rem){#tolk-cookie-banner .tolk-cookie-actions{flex-direction:column-reverse}#tolk-cookie-banner .tolk-cookie-btn{width:100%}}',
+      '@media(prefers-reduced-motion:reduce){#tolk-cookie-banner .tolk-cookie-btn{transition:opacity .18s ease-out,color .18s ease-out,background-color .18s ease-out}#tolk-cookie-banner .tolk-cookie-btn:active{transform:none;opacity:.78}}'
     ].join('');
     document.head.appendChild(style);
   }

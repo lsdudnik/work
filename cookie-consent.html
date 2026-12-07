@@ -8,6 +8,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
   <title>Согласие на обработку персональных данных (cookie и веб-аналитика) — Дудник Леся</title>
   <style>
     :root {
@@ -15,8 +16,8 @@
       --bg-card: #FFFFFF;
       --border-color: #D8D6C9;
       --text-main: #303236;
-      --text-muted: #5F6368;
-      --accent: #E85416;
+      --text-muted: #4D4F54;
+      --accent: #303236;
     }
 
     * {
@@ -25,57 +26,68 @@
 
     body {
       margin: 0;
-      padding: 32px 16px;
+      padding: 2rem 1rem;
       background-color: var(--bg-page);
       color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
+      font-family: "Zen Maru Gothic", system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      letter-spacing: 0;
       overflow-wrap: anywhere;
     }
 
     .doc-container {
-      max-width: 780px;
+      max-width: 48.75rem;
       margin: 0 auto;
       background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 40px 44px;
+      border: 0.0625rem solid var(--border-color);
+      border-radius: 0.75rem;
+      padding: 2.5rem 2.75rem;
     }
 
     h1 {
-      margin: 0 0 8px;
-      font-size: 26px;
-      line-height: 1.25;
+      margin: 0 0 0.5rem;
+      font-family: Unbounded, "Zen Maru Gothic", sans-serif;
+      font-size: 1.625rem;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
       font-weight: 700;
       color: var(--text-main);
     }
 
+    h2 {
+      margin: 28px 0 8px;
+      font: 700 1rem/1.3 Unbounded, "Zen Maru Gothic", sans-serif;
+      color: var(--text-main);
+      letter-spacing: -0.005em;
+    }
+
     .doc-subtitle {
-      margin: 0 0 24px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border-color);
-      font-size: 14px;
+      margin: 0 0 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 0.0625rem solid var(--border-color);
+      font-size: 0.875rem;
       color: var(--text-muted);
+      letter-spacing: 0.01em;
     }
 
     p {
-      margin: 0 0 14px;
+      margin: 0 0 0.875rem;
     }
 
     ul {
-      margin: 8px 0 16px;
-      padding-left: 22px;
+      margin: 0.5rem 0 1rem;
+      padding-left: 1.375rem;
     }
 
     li {
-      margin-bottom: 8px;
+      margin-bottom: 0.5rem;
     }
 
     a {
       color: var(--accent);
       text-decoration: none;
-      border-bottom: 1px solid rgba(232, 84, 22, 0.35);
+      border-bottom: 0.0625rem solid rgba(232, 84, 22, 0.35);
     }
 
     a:hover {
@@ -86,27 +98,28 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.9em;
       background-color: var(--bg-page);
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 0.125rem 0.375rem;
+      border-radius: 0.25rem;
     }
 
     .doc-footer {
-      margin-top: 32px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-color);
-      font-size: 14px;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 0.0625rem solid var(--border-color);
+      font-size: 0.875rem;
       color: var(--text-muted);
     }
 
     .doc-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 14px;
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border-color);
+      gap: 0.5rem 0.875rem;
+      margin-top: 1.125rem;
+      padding-top: 1rem;
+      border-top: 0.0625rem solid var(--border-color);
       align-items: center;
-      font-size: 14px;
+      font-size: 0.875rem;
+      letter-spacing: 0.01em;
     }
 
     .doc-nav button {
@@ -116,21 +129,21 @@
       color: var(--accent);
       font: inherit;
       text-decoration: none;
-      border-bottom: 1px solid rgba(232, 84, 22, .35);
+      border-bottom: 0.0625rem solid rgba(232, 84, 22, .35);
       cursor: pointer;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 40rem) {
       body {
-        padding: 16px 10px;
+        padding: 1rem 0.625rem;
       }
 
       .doc-container {
-        padding: 24px 20px;
+        padding: 1.5rem 1.25rem;
       }
 
       h1 {
-        font-size: 21px;
+        font-size: 1.3125rem;
       }
     }
   </style>
@@ -148,15 +161,20 @@
       Я, пользователь сайта <a href="https://ldudnik.ru">https://ldudnik.ru</a> и его поддоменов, нажимая кнопку «Принять» в cookie-баннере, свободно, своей волей и в своём интересе даю согласие <strong>Дудник Лесе</strong> (самозанятая, почта: <a href="mailto:dudnik.lesya@yandex.ru">dudnik.lesya@yandex.ru</a>; далее — Оператор) на обработку моих персональных данных на следующих условиях.
     </p>
 
-    <p><strong>1. Какие данные.</strong> IP-адрес; cookie-файлы, включая идентификаторы Яндекс Метрики (<code>_ym_uid</code>, <code>_ym_d</code>); сведения о браузере, устройстве и операционной системе; сведения о моих действиях на сайте (просмотренные страницы, время визита, источник перехода).</p>
+    <h2>1. Какие данные.</h2>
+    <p>IP-адрес; cookie-файлы, включая идентификаторы Яндекс Метрики (<code>_ym_uid</code>, <code>_ym_d</code>); сведения о браузере, устройстве и операционной системе; сведения о моих действиях на сайте (просмотренные страницы, время визита, источник перехода).</p>
 
-    <p><strong>2. Цель.</strong> Сбор статистики посещений, анализ аудитории и улучшение работы сайта.</p>
+    <h2>2. Цель.</h2>
+    <p>Сбор статистики посещений, анализ аудитории и улучшение работы сайта.</p>
 
-    <p><strong>3. Действия с данными.</strong> Сбор, запись, систематизация, накопление, хранение, уточнение, использование, передача ООО «Яндекс» (119021, г. Москва, ул. Льва Толстого, д. 16) в рамках работы сервиса Яндекс Метрика, обезличивание, блокирование, удаление и уничтожение. Обработка выполняется с использованием средств автоматизации. ООО «Яндекс» обрабатывает полученные данные как самостоятельный оператор в соответствии со своей <a href="https://yandex.ru/legal/confidential" target="_blank" rel="noopener">Политикой конфиденциальности</a>.</p>
+    <h2>3. Действия с данными.</h2>
+    <p>Сбор, запись, систематизация, накопление, хранение, уточнение, использование, передача ООО «Яндекс» (119021, г. Москва, ул. Льва Толстого, д. 16) в рамках работы сервиса Яндекс Метрика, обезличивание, блокирование, удаление и уничтожение. Обработка выполняется с использованием средств автоматизации. ООО «Яндекс» обрабатывает полученные данные как самостоятельный оператор в соответствии со своей <a href="https://yandex.ru/legal/confidential" target="_blank" rel="noopener">Политикой конфиденциальности</a>.</p>
 
-    <p><strong>4. Срок.</strong> Согласие действует до его отзыва, но не дольше <strong>2 лет</strong> с момента сбора данных.</p>
+    <h2>4. Срок.</h2>
+    <p>Согласие действует до его отзыва, но не дольше <strong>2 лет</strong> с момента сбора данных.</p>
 
-    <p><strong>5. Отзыв.</strong> Я могу отозвать согласие в любой момент одним из способов:</p>
+    <h2>5. Отзыв.</h2>
+    <p>Я могу отозвать согласие в любой момент одним из способов:</p>
     <ul>
       <li>изменить настройки cookie или нажать «Отклонить» в баннере;</li>
       <li>отключить cookie в настройках браузера;</li>
@@ -164,7 +182,8 @@
     </ul>
     <p>После отзыва Оператор прекращает обработку данных и удаляет их, если закон не требует их хранить.</p>
 
-    <p><strong>6. Распространение.</strong> Данные не распространяются неопределённому кругу лиц.</p>
+    <h2>6. Распространение.</h2>
+    <p>Данные не распространяются неопределённому кругу лиц.</p>
 
     <p>Порядок обработки данных описан в <a href="privacy.html">Политике обработки персональных данных</a>.</p>
 
