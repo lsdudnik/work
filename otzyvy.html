@@ -27,6 +27,7 @@
   <meta name="theme-color" content="#303236">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add("js")</script>
+  <script src="assets/js/app.js" defer></script>
   <script src="assets/js/metrika.js" defer></script>
   <script src="assets/js/cookie-consent.js" defer></script>
 </head>
@@ -218,89 +219,17 @@
   </footer>
   <dialog id="dlg" aria-labelledby="dlg-t">
     <div class="dlg-in">
-      <h2 id="dlg-t">Записаться</h2>
+      <h2 id="dlg-t">Записаться на занятие</h2>
       <div class="links">
-        <a class="only-signup" href="https://t.me/ldudnik_bot">Бот «Кубик»</a>
+        <a href="https://t.me/ldudnik_bot">Бот «Кубик»</a>
         <a href="https://t.me/ms_dudnik">Telegram</a>
         <a href="https://max.ru/u/f9LHodD0cOJl3b_jZPPLDq1m9B2p6iRmWnSLvUKP-rZb7L1OLrXE1nGTCxY">MAX</a>
         <a href="mailto:dudnik.lesya@yandex.ru">Почта</a>
       </div>
-      <button class="btn ghost" data-close>Закрыть</button>
+      <button class="btn ghost" type="button" data-close aria-label="Закрыть окно записи">Закрыть</button>
     </div>
   </dialog>
-  <script>
-    const dlg = document.getElementById('dlg');
-    if (dlg) {
-      document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
-        dlg.dataset.mode = b.dataset.open;
-        dlg.querySelector('h2').textContent = b.dataset.open === 'signup' ? 'Записаться' : 'Написать мне';
-        dlg.showModal();
-      }));
-      dlg.addEventListener('click', e => {
-        if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
-      });
-    }
 
-    const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-    // timeline: line draws with scroll, dots fill as they are reached
-    const tl = document.querySelector('.tl');
-    if (tl) {
-      const items = [...tl.children];
-      if (calm) items.forEach(i => i.classList.add('on'));
-      else {
-        const io = new IntersectionObserver(es => es.forEach(e =>
-          e.target.classList.toggle('on', e.isIntersecting || e.boundingClientRect.top < 0)
-        ), { rootMargin: '0px 0px -35% 0px' });
-        items.forEach(i => io.observe(i));
-        const upd = () => {
-          const r = tl.getBoundingClientRect();
-          tl.style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight * .65 - r.top) / r.height)));
-        };
-        addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
-        upd();
-      }
-    }
-
-    // exam scores count up once, when they come into view
-    document.querySelectorAll('[data-count]').forEach((el, i) => {
-      if (calm) return;
-      const end = +el.dataset.count;
-      el.textContent = '0';
-      new IntersectionObserver(([e], o) => {
-        if (!e.isIntersecting) return;
-        o.disconnect();
-        const t0 = performance.now() + i * 120;
-        const tick = t => {
-          const k = Math.min(1, Math.max(0, (t - t0) / 1100));
-          el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
-          if (k < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      }, { threshold: .6 }).observe(el);
-    });
-
-    // pill tabs
-    document.querySelectorAll('.tabs').forEach(g => {
-      const tabs = [...g.querySelectorAll('[role=tab]')];
-      const pick = t => tabs.forEach(x => {
-        const on = x === t;
-        x.setAttribute('aria-selected', on);
-        x.tabIndex = on ? 0 : -1;
-        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
-      });
-      tabs.forEach((t, i) => {
-        t.addEventListener('click', () => pick(t));
-        t.addEventListener('keydown', e => {
-          const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-          if (!k) return;
-          const n = tabs[(i + k + tabs.length) % tabs.length];
-          n.focus(); pick(n);
-        });
-      });
-      pick(tabs[0]);
-    });
-  </script>
 </body>
 
 </html>
