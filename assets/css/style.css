@@ -11,10 +11,11 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font:400 17px/1.65 "Zen Maru Gothic",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
-h1,h2,h3{font-family:Unbounded,"Zen Maru Gothic",sans-serif;line-height:1.2;margin:0 0 .7em;font-weight:700}
+h1,h2,h3,h4{font-family:Unbounded,"Zen Maru Gothic",sans-serif;line-height:1.2;margin:0 0 .7em;font-weight:700}
 h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05}
 h2{font-size:clamp(1.4rem,3vw,2rem)}
 h3{font-size:1.05rem}
+h4{font-size:.95rem}
 p{margin:0 0 1em;max-width:68ch}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--o2);outline-offset:3px}
@@ -44,7 +45,7 @@ ul{padding-left:1.2em;margin:0 0 1em}
 li{margin-bottom:.4em}
 details{background:var(--paper);border-radius:var(--r);padding:18px 26px;margin-top:16px}
 summary{cursor:pointer;font:700 1rem Unbounded,sans-serif}
-details h3{margin-top:1.2em;font-family:"Zen Maru Gothic",sans-serif}
+details h4{margin-top:1.2em;font-family:"Zen Maru Gothic",sans-serif}
 .scores{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 1.4em}
 .score{font:700 2.4rem Unbounded,sans-serif;background:var(--ink);color:var(--o3);border-radius:var(--r);padding:18px 26px}
 cite{font-style:normal;color:var(--ink3);font-size:.95rem}
