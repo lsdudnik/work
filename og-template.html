@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Обложки для ссылок · Леся Дудник</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Zen+Maru+Gothic:wght@500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #303236;
+      --muted: #52555A;
+      --line: #D8D6C9;
+      --bg: #F5F5F5;
+      --accent: #E85416
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 500 16px/1.5 "Zen Maru Gothic", sans-serif
+    }
+
+    main {
+      width: min(960px, 100% - 32px);
+      margin: 32px auto
+    }
+
+    h1 {
+      font: 600 22px Unbounded, sans-serif;
+      margin: 0 0 20px
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+      border: 1px solid var(--line)
+    }
+
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 16px;
+      align-items: center
+    }
+
+    button,
+    .file {
+      font: 700 15px "Zen Maru Gothic", sans-serif;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 18px;
+      cursor: pointer
+    }
+
+    button[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff
+    }
+
+
+    #download {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      margin-left: auto
+    }
+
+
+
+    #status {
+      min-height: 1.5em;
+      color: #B8400F
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Обложки для ссылок</h1>
+    <div class="bar" id="pages">
+      <button aria-pressed="true">Главная</button>
+      <button aria-pressed="false">Занятия и стоимость</button>
+      <button aria-pressed="false">Отзывы</button>
+    </div>
+    <div class="bar">
+      <button id="download">Скачать PNG</button>
+      <button id="download-all">Скачать все PNG</button>
+    </div>
+    <canvas width="1200" height="630" aria-label="Предпросмотр обложки"></canvas>
+    <p id="status" role="status"></p>
+  </main>
+  <script>
+    const $ = s => document.querySelector(s);
+    const canvas = $('canvas'), c = canvas.getContext('2d');
+    const HEAD = 'Unbounded, sans-serif', TEXT = '"Zen Maru Gothic", sans-serif';
+    const pages = [
+      { title: 'Преподаватель', file: 'og-home', photo: './assets/images/main-photo.jpg' },
+      { title: 'Занятия\nи стоимость', file: 'og-lessons', photo: './assets/images/main-photo.jpg' },
+      { title: 'Отзывы', file: 'og-reviews', photo: './assets/images/main-photo.jpg' }
+    ];
+    let page = 0;
+    const photos = new Map();
+
+    function loadPhoto(src) {
+      if (photos.has(src)) return photos.get(src);
+      const p = new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => { console.warn('photo not loaded:', src); resolve(null); };
+        img.src = src;
+      });
+      photos.set(src, p);
+      return p;
+    }
+
+    function box(x, y, w, h, r, color) {
+      c.beginPath(); c.roundRect(x, y, w, h, r);
+      c.fillStyle = color; c.fill();
+    }
+    function text(str, x, y, font, color) {
+      c.font = font; c.fillStyle = color; c.fillText(str, x, y);
+    }
+
+    function drawBackground() {
+      c.fillStyle = '#F5F5F5'; c.fillRect(0, 0, 1200, 630);
+      c.strokeStyle = 'rgba(216,214,201,.55)'; c.lineWidth = 1;
+      c.beginPath();
+      for (let x = 30; x < 1200; x += 40) { c.moveTo(x, 0); c.lineTo(x, 630); }
+      for (let y = 35; y < 630; y += 40) { c.moveTo(0, y); c.lineTo(1200, y); }
+      c.stroke();
+    }
+
+    function drawPhoto(photo) {
+      const x = 700, y = 40, w = 460, h = 550;
+      c.save();
+      box(x, y, w, h, 44, '#E85416');
+      c.clip();
+      if (photo) {
+        const k = Math.max(w / photo.naturalWidth, h / photo.naturalHeight);
+        const pw = photo.naturalWidth * k, ph = photo.naturalHeight * k;
+        c.drawImage(photo, x + (w - pw) / 2, y + (h - ph) / 2, pw, ph);
+      } else {
+        c.fillStyle = '#F06B33';
+        c.beginPath(); c.arc(x + w / 2, y + 220, 95, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.ellipse(x + w / 2, y + h, 200, 210, 0, Math.PI, 0); c.fill();
+      }
+      c.restore();
+    }
+
+    function drawNote() {
+      const x = 636, y = 430, w = 320, h = 124;
+      c.save();
+      c.shadowColor = 'rgba(48,50,54,.25)'; c.shadowBlur = 30; c.shadowOffsetY = 12;
+      box(x, y, w, h, 26, '#303236');
+      c.restore();
+      const tx = x + 28;
+      if (page === 0) {
+        text('print("Привет!")', tx, y + 46, '500 24px ui-monospace, Menlo, monospace', '#F68352');
+        text('Привет!', tx, y + 88, '500 24px ui-monospace, Menlo, monospace', '#F5F5F5');
+      } else if (page === 1) {
+        text('Онлайн', tx, y + 46, `600 28px ${HEAD}`, '#F68352');
+        text('индивидуально и в группах', tx, y + 90, `500 22px ${TEXT}`, '#F5F5F5');
+      } else {
+        // цитата: оранжевые кавычки + акцентная полоска слева
+        c.fillStyle = '#F68352';
+        c.fillRect(tx, y + 34, 3, 56);
+        const qx = tx + 14;
+        c.font = `700 28px ${TEXT}`; c.fillStyle = '#F68352'; c.fillText('«', qx, y + 46);
+        const openW = c.measureText('«').width;
+        c.font = `500 22px ${TEXT}`; c.fillStyle = '#F5F5F5';
+        c.fillText('Лучший преподаватель', qx + openW, y + 46);
+        c.fillText('в моей жизни!', qx + openW, y + 82);
+        const closeX = qx + openW + c.measureText('в моей жизни!').width;
+        c.font = `700 28px ${TEXT}`; c.fillStyle = '#F68352'; c.fillText('»', closeX, y + 82);
+      }
+    }
+
+    function fit(value) {
+      const paragraphs = value.trim().split(/\n+/).filter(Boolean);
+      for (let size = 64; size >= 34; size -= 2) {
+        c.font = `600 ${size}px ${HEAD}`;
+        const rows = [];
+        for (const p of paragraphs) {
+          let row = '';
+          for (const word of p.trim().split(/\s+/)) {
+            const next = row ? row + ' ' + word : word;
+            if (row && c.measureText(next).width > 560) { rows.push(row); row = word; }
+            else row = next;
+          }
+          rows.push(row);
+        }
+        if (rows.length && rows.length <= 3 && (rows.length < 3 || size <= 52) &&
+          rows.every(r => c.measureText(r).width <= 560)) return { rows, size };
+      }
+      return { rows: ['Обложка'], size: 48 };
+    }
+
+    async function render() {
+      await document.fonts.ready;
+      const photo = await loadPhoto(pages[page].photo);
+      c.textBaseline = 'middle';
+      drawBackground(); drawPhoto(photo); drawNote();
+
+      const layout = fit(pages[page].title);
+      const { rows, size } = layout;
+      const lh = size * 1.2;
+      let y = 270 - (rows.length * lh + 190) / 2 + 20;
+      text('Леся Дудник', 72, y, `700 36px ${TEXT}`, '#E85416');
+      y += 40 + lh / 2;
+      rows.forEach(r => { text(r, 70, y, `600 ${size}px ${HEAD}`, '#303236'); y += lh; });
+      y += 36 - lh / 2;
+      text('Информатика, программирование', 72, y, `500 28px ${TEXT}`, '#52555A');
+      text('и математика', 72, y + 40, `500 28px ${TEXT}`, '#52555A');
+
+      c.font = `700 24px ${TEXT}`;
+      box(72, 500, c.measureText('ldudnik.ru').width + 52, 54, 27, '#D8D6C9');
+      text('ldudnik.ru', 98, 528, c.font, '#303236');
+      $('#status').textContent = photo ? '' : 'Фото не загрузилось — использован плейсхолдер. Открой файл из папки work.';
+    }
+
+    const buttons = [...document.querySelectorAll('#pages button')];
+    function select(i) {
+      page = i;
+      buttons.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+      render();
+    }
+    buttons.forEach((b, i) => b.onclick = () => select(i));
+
+    function downloadBlob(file) {
+      return new Promise(resolve => canvas.toBlob(blob => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = file + '.png';
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); resolve(); }, 300);
+      }, 'image/png'));
+    }
+
+    $('#download').onclick = async () => { await render(); await downloadBlob(pages[page].file); };
+    $('#download-all').onclick = async () => {
+      const prev = page;
+      for (let i = 0; i < pages.length; i++) { select(i); await render(); await downloadBlob(pages[i].file); await new Promise(r => setTimeout(r, 250)); }
+      select(prev);
+    };
+
+    select(0);
+    const sample = 'Леся Дудник abc';
+    Promise.all([`600 40px Unbounded`, `500 28px ${TEXT}`, `700 36px ${TEXT}`]
+      .map(f => document.fonts.load(f, sample))).then(render, render);
+    window.addEventListener('load', () => document.fonts.ready.then(render));
+  </script>
+</body>
+
+</html>
