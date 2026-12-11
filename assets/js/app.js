@@ -15,10 +15,16 @@ if (siteHeader) {
 
   const mobile = matchMedia('(max-width: 760px)');
   const menuIsOpen = () => toggle.getAttribute('aria-expanded') === 'true';
-  const closeMenu = () => toggle.setAttribute('aria-expanded', 'false');
+  function setMenu(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.inert = mobile.matches && !open;
+  }
+  const closeMenu = () => setMenu(false);
+  closeMenu();
   const root = document.documentElement;
   const getScrollTop = () => Math.max(0, Math.min(scrollY, root.scrollHeight - root.clientHeight));
   let scrollAnchor = getScrollTop();
+  let headerFrame = 0;
 
   function updateHeader() {
     const top = getScrollTop();
@@ -39,7 +45,7 @@ if (siteHeader) {
   }
 
   toggle.addEventListener('click', () => {
-    toggle.setAttribute('aria-expanded', String(!menuIsOpen()));
+    setMenu(!menuIsOpen());
     updateHeader();
   });
   nav.addEventListener('click', event => {
@@ -58,8 +64,17 @@ if (siteHeader) {
   document.addEventListener('click', event => {
     if (menuIsOpen() && !siteHeader.contains(event.target)) closeMenu();
   });
-  mobile.addEventListener('change', closeMenu);
-  addEventListener('scroll', updateHeader, { passive: true });
+  mobile.addEventListener('change', () => {
+    if (mobile.matches && nav.contains(document.activeElement)) toggle.focus();
+    closeMenu();
+  });
+  addEventListener('scroll', () => {
+    if (headerFrame) return;
+    headerFrame = requestAnimationFrame(() => {
+      headerFrame = 0;
+      updateHeader();
+    });
+  }, { passive: true });
   updateHeader();
   new ResizeObserver(() => {
     root.style.setProperty('--site-header-height', `${siteHeader.offsetHeight}px`);
@@ -68,22 +83,36 @@ if (siteHeader) {
 
 const dlg = document.getElementById('dlg');
 if (dlg) {
+  const root = document.documentElement;
   let returnFocusTo = null;
   document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => {
+    if (dlg.open) return;
     returnFocusTo = button;
-    const rect = button.getBoundingClientRect();
-    dlg.style.setProperty('--trigger-x', `${rect.left + rect.width / 2}px`);
-    dlg.style.setProperty('--trigger-y', `${rect.top + rect.height / 2}px`);
-    document.documentElement.classList.add('dialog-open');
+    root.style.setProperty('--dialog-scrollbar', `${innerWidth - root.clientWidth}px`);
+    root.classList.add('dialog-open');
     dlg.showModal();
   }));
+  async function closeDialog() {
+    if (dlg.classList.contains('is-closing')) return;
+    dlg.classList.add('is-closing');
+    // Keep the native modal active until the visual exit finishes.
+    const transitions = dlg.getAnimations?.() ?? [];
+    if (transitions.length) await Promise.allSettled(transitions.map(animation => animation.finished));
+    dlg.close();
+  }
   dlg.addEventListener('click', event => {
-    if (event.target === dlg || event.target.closest('[data-close]')) dlg.close();
+    if (event.target === dlg || event.target.closest('[data-close]')) closeDialog();
+  });
+  dlg.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeDialog();
   });
   dlg.addEventListener('close', () => {
-    document.documentElement.classList.remove('dialog-open');
+    dlg.classList.remove('is-closing');
+    root.classList.remove('dialog-open');
+    root.style.removeProperty('--dialog-scrollbar');
     if (returnFocusTo?.isConnected) {
-      const target = returnFocusTo.getClientRects().length
+      const target = !returnFocusTo.closest('[inert]') && returnFocusTo.getClientRects().length
         ? returnFocusTo
         : returnFocusTo.closest('header.site')?.querySelector('.site-menu-toggle');
       target?.focus({ preventScroll: true });
@@ -92,46 +121,102 @@ if (dlg) {
   });
 }
 
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// timeline: line draws with scroll, dots fill as they are reached
+if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
+  const compact = matchMedia('(max-width: 760px)');
+  const targets = document.querySelectorAll(
+    'main section > .wrap > :is(h2:not(.vh), p, .about-copy, .tabs, .cgrid, .scores, details), ' +
+    'main section > .wrap > :is(.grid, .pricing, .tiles, .reviews) > *'
+  );
+  const active = new Map();
+  const observer = new IntersectionObserver(entries => {
+    const groups = new Map();
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (reducedMotion.matches || target.contains(document.activeElement)) continue;
+
+      const group = target.parentElement;
+      const heading = target.matches('h2');
+      const order = groups.get(group) ?? 0;
+      groups.set(group, order + 1);
+      const delay = heading ? 0 : Math.min(order, 2) * (compact.matches ? 80 : 100);
+      const animation = target.animate([
+        { opacity: .3, translate: `0 ${compact.matches ? 6 : 12}px` },
+        { opacity: 1, translate: '0 0' }
+      ], { duration: compact.matches ? 400 : 480, delay, easing: 'cubic-bezier(0, 0, .2, 1)', fill: 'backwards' });
+      active.set(target, animation);
+      animation.finished.then(() => active.delete(target), () => active.delete(target));
+    }
+  }, { rootMargin: '0px 0px -16px' });
+  targets.forEach(target => observer.observe(target));
+  document.addEventListener('focusin', event => {
+    for (const [target, animation] of active) {
+      if (target.contains(event.target)) animation.cancel();
+    }
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) active.forEach(animation => animation.cancel());
+  });
+}
+
 const tl = document.querySelector('.tl');
-if (tl) {
+if (tl && !reducedMotion.matches && 'IntersectionObserver' in window) {
   const items = [...tl.children];
-  if (calm) items.forEach(i => i.classList.add('on'));
-  else {
-    const io = new IntersectionObserver(es => es.forEach(e =>
-      e.target.classList.toggle('on', e.isIntersecting || e.boundingClientRect.top < 0)
-    ), { rootMargin: '0px 0px -35% 0px' });
-    items.forEach(i => io.observe(i));
-    const upd = () => {
-      const r = tl.getBoundingClientRect();
-      tl.style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight * .65 - r.top) / r.height)));
-    };
-    addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
-    upd();
-  }
+  let lastReached = -1;
+  const observer = new IntersectionObserver(entries => {
+    let reached = lastReached;
+    for (const entry of entries) {
+      if (entry.isIntersecting || entry.boundingClientRect.bottom <= 0) {
+        reached = Math.max(reached, items.indexOf(entry.target));
+      }
+    }
+    if (reached === lastReached) return;
+    for (const item of items.slice(lastReached + 1, reached + 1)) {
+      item.classList.add('on');
+      observer.unobserve(item);
+    }
+    lastReached = reached;
+    const progress = reached === items.length - 1 ? 1 : items[reached].offsetTop / tl.offsetHeight;
+    tl.style.setProperty('--p', progress);
+  }, { rootMargin: '0px 0px -64px' });
+  tl.style.setProperty('--p', '0');
+  tl.classList.add('is-animated');
+  items.forEach(item => observer.observe(item));
+  reducedMotion.addEventListener('change', () => {
+    if (!reducedMotion.matches) return;
+    observer.disconnect();
+    tl.classList.remove('is-animated');
+    tl.style.removeProperty('--p');
+  });
 }
 
 const scores = [...document.querySelectorAll('.score[data-count]')];
-if (!calm && scores.length && 'IntersectionObserver' in window) {
+if (!reducedMotion.matches && scores.length && 'IntersectionObserver' in window) {
+  let motionStopped = false;
   const observer = new IntersectionObserver(entries => {
     entries.forEach(({ target, intersectionRatio }) => {
       if (intersectionRatio < .6) return;
       observer.unobserve(target);
       const end = Number(target.dataset.count);
-      const start = performance.now() + scores.indexOf(target) * 120;
+      const start = performance.now() + Math.min(scores.indexOf(target), 3) * 90;
+      target.textContent = '0';
       function tick(now) {
-        const progress = Math.min(1, Math.max(0, (now - start) / 1100));
+        if (motionStopped) return;
+        const progress = Math.min(1, Math.max(0, (now - start) / 750));
         target.textContent = Math.round(end * (1 - (1 - progress) ** 3));
         if (progress < 1) requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
     });
   }, { threshold: .6 });
-  scores.forEach(score => {
-    score.textContent = '0';
-    observer.observe(score);
+  scores.forEach(score => observer.observe(score));
+  reducedMotion.addEventListener('change', () => {
+    if (!reducedMotion.matches) return;
+    motionStopped = true;
+    observer.disconnect();
+    scores.forEach(score => { score.textContent = score.dataset.count; });
   });
 }
 
