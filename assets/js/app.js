@@ -13,7 +13,7 @@ if (siteHeader) {
   nav.before(toggle);
   siteHeader.classList.add('has-menu');
 
-  const mobile = matchMedia('(max-width: 760px)');
+  const mobile = matchMedia('(max-width: 900px)');
   const menuIsOpen = () => toggle.getAttribute('aria-expanded') === 'true';
   function setMenu(open) {
     toggle.setAttribute('aria-expanded', String(open));
@@ -85,7 +85,14 @@ const dlg = document.getElementById('dlg');
 if (dlg) {
   const root = document.documentElement;
   let returnFocusTo = null;
+  let closeRun = 0;
   document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => {
+    // Interruptible: a dialog caught mid-exit comes straight back.
+    if (dlg.classList.contains('is-closing')) {
+      closeRun++;
+      dlg.classList.remove('is-closing');
+      return;
+    }
     if (dlg.open) return;
     returnFocusTo = button;
     root.style.setProperty('--dialog-scrollbar', `${innerWidth - root.clientWidth}px`);
@@ -93,14 +100,22 @@ if (dlg) {
     dlg.showModal();
   }));
   async function closeDialog() {
-    if (dlg.classList.contains('is-closing')) return;
+    if (!dlg.open || dlg.classList.contains('is-closing')) return;
+    const run = ++closeRun;
     dlg.classList.add('is-closing');
     // Keep the native modal active until the visual exit finishes.
     const transitions = dlg.getAnimations?.() ?? [];
     if (transitions.length) await Promise.allSettled(transitions.map(animation => animation.finished));
+    if (run !== closeRun) return; // re-grabbed during the exit: leave it open
     dlg.close();
   }
   dlg.addEventListener('click', event => {
+    // A backdrop press during the exit reverses it instead of stacking a second close.
+    if (event.target === dlg && dlg.classList.contains('is-closing')) {
+      closeRun++;
+      dlg.classList.remove('is-closing');
+      return;
+    }
     if (event.target === dlg || event.target.closest('[data-close]')) closeDialog();
   });
   dlg.addEventListener('cancel', event => {
