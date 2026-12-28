@@ -338,7 +338,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:0.5rem 0.75rem}
 .phead>div{min-height:0}
 .phead .small{margin:.2em 0 0;text-wrap:balance}
 .ico{flex:none;width:3.25rem;height:3.25rem;align-self:center;border-radius:50%;object-fit:contain;background:var(--ink2)}
-.phead .ico[src$="kubik_icon.png"]{width:3.75rem;height:3.75rem}
 .panel{max-width:none}
 .dirs{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:1.5rem}
 .dirs>div{border-top:0.125rem solid var(--ink);padding-top:0.875rem}
