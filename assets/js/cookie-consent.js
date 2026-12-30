@@ -62,7 +62,7 @@
       '#tolk-cookie-banner .tolk-cookie-text a{color:#303236;font-weight:600;text-decoration:underline;text-underline-offset:0.125rem}',
       '#tolk-cookie-banner .tolk-cookie-text a:hover{color:#303236}',
       '#tolk-cookie-banner .tolk-cookie-actions{display:flex;flex:0 0 auto;gap:0.5rem}',
-      '#tolk-cookie-banner .tolk-cookie-btn{min-height:2.5rem;padding:0.5625rem 1rem;border:0.0625rem solid #303236;border-radius:0.375rem;background:#fff;color:#303236;font:700 0.875rem/1.2 Geologica,-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Arial,sans-serif;cursor:pointer}',
+      '#tolk-cookie-banner .tolk-cookie-btn{min-height:2.75rem;padding:0.5625rem 1rem;border:0.0625rem solid #303236;border-radius:0.375rem;background:#fff;color:#303236;font:700 0.875rem/1.2 Geologica,-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Arial,sans-serif;cursor:pointer}',
       '#tolk-cookie-banner .tolk-cookie-btn{transition:transform .1s ease-out,color .18s ease-out,background-color .18s ease-out}',
       '#tolk-cookie-banner .tolk-cookie-btn:active{transform:scale(.97)}',
       '#tolk-cookie-banner .tolk-cookie-text a{transition:opacity .1s ease-out}',
@@ -94,14 +94,23 @@
     document.head.appendChild(loader);
   }
 
+  var settingsTrigger = null;
+  var focusKey = 'tolk_cookie_focus';
+
   function closeBanner() {
     var banner = document.getElementById(bannerId);
     if (banner) banner.remove();
+    if (settingsTrigger && settingsTrigger.isConnected) settingsTrigger.focus();
+    settingsTrigger = null;
   }
 
   function showBanner() {
     ensureStyles();
-    if (document.getElementById(bannerId)) return;
+    var existing = document.getElementById(bannerId);
+    if (existing) {
+      if (settingsTrigger) existing.focus({ preventScroll: true });
+      return;
+    }
     var banner = document.createElement('div');
     banner.id = bannerId;
     banner.setAttribute('role', 'region');
@@ -113,7 +122,9 @@
         '<button type="button" class="tolk-cookie-btn tolk-cookie-decline" data-cookie-decline>Отклонить</button>' +
       '</div>' +
     '</div>';
+    banner.tabIndex = -1;
     document.body.appendChild(banner);
+    if (settingsTrigger) banner.focus({ preventScroll: true });
 
     banner.querySelector('[data-cookie-accept]').addEventListener('click', function () {
       writeConsent('accepted');
@@ -122,6 +133,10 @@
     });
     banner.querySelector('[data-cookie-decline]').addEventListener('click', function () {
       var wasAccepted = readConsent() === 'accepted';
+      if (wasAccepted && settingsTrigger) {
+        // Preserve keyboard position across the reload used to stop analytics.
+        try { sessionStorage.setItem(focusKey, location.href); } catch (error) {}
+      }
       writeConsent('declined');
       closeBanner();
       if (wasAccepted) {
@@ -137,8 +152,17 @@
     var trigger = event.target.closest ? event.target.closest('[data-cookie-settings]') : null;
     if (!trigger) return;
     event.preventDefault();
+    settingsTrigger = trigger;
     showBanner();
   });
+
+  try {
+    if (sessionStorage.getItem(focusKey) === location.href) {
+      sessionStorage.removeItem(focusKey);
+      var settings = document.querySelector('[data-cookie-settings]');
+      if (settings) settings.focus();
+    }
+  } catch (error) {}
 
   if (readConsent() === null) {
     if (document.body) showBanner();

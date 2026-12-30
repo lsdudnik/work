@@ -142,7 +142,7 @@ if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
   const compact = matchMedia('(max-width: 760px)');
   const targets = document.querySelectorAll(
     'main section > .wrap > :is(h2:not(.vh), p, .about-copy, .tabs, .cgrid, .scores, details), ' +
-    'main section > .wrap > :is(.grid, .pricing, .tiles, .reviews) > *'
+    'main section > .wrap > :is(.grid, .pricing, .tiles, .review-column) > *'
   );
   const active = new Map();
   const observer = new IntersectionObserver(entries => {
